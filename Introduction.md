@@ -51,7 +51,7 @@ Notice that you do not have to map the Id property.  All other persisted propert
 
 ### MonoTouch
 
-There are some special considerations for [[using Catnap with MonoTouch|UsingCatnapWithMonoTouch]].
+There are some special considerations for [[using Catnap with MonoTouch|Using-Catnap-With-MonoTouch]].
 
 ## IEntity Interface
 
