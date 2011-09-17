@@ -1,4 +1,4 @@
-# Using Catnap With !MonoTouch
+# Using Catnap With MonoTouch
 
 ## Alternate Mapping Syntax
 
