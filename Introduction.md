@@ -1,5 +1,6 @@
+# Introduction To Catnap
 
-# Features
+## Features
 
  * Uses ADO.NET API.  Currently implemented for Sqlite.  Tested with:
    * System.Data.Sqlite
@@ -21,7 +22,7 @@
    * Very useful for embedded database scenarios
  * Very lightweight (currently about 50k)
 
-# Configuration
+## Configuration
 
 Startup might look something like this:
 
@@ -48,11 +49,11 @@ Startup might look something like this:
 
 Notice that you do not have to map the Id property.  All other persisted properties must be mapped and must have both a getter and a setter.  The getters and setters _do not_ have to be public.
 
-## MonoTouch
+### MonoTouch
 
 There are some special considerations for [[using Catnap with MonoTouch|UsingCatnapWithMonoTouch]].
 
-# IEntity Interface
+## IEntity Interface
 
 Mapped entities must implement the IEntity interface.  All entities use an integer primary key which is assumed to be auto-incremented by the database.
 
@@ -65,12 +66,11 @@ Mapped entities must implement the IEntity interface.  All entities use an integ
 
 Catnap also provides a base class, Entity, which implements IEntity and provides equality comparison.  This is for convenience and is not required.
 
-# Usage
+## Usage
 
-## Get and Save
+### Get and Save
 
 Below we fetch a forum, change its title, remove a post and add a post, then save the forum.  The Posts collection will be loaded lazily.  The adds/deletes to Posts will be cascaded when the forum is saved.  At the start of the using block a connection will be opened and a transaction started.  At the end of the using block the transaction will be committed (or rolled back in the case of an error) and the connection will be closed.
-
 
     using (UnitOfWork.Start())
     {
@@ -82,7 +82,7 @@ Below we fetch a forum, change its title, remove a post and add a post, then sav
        forumRepository.Save(forum);
     }
 
-## Generic Repository
+### Generic Repository
 
 Catnap provides a base repository implementation with the basic persistence operations.  The base repository implements this interface:
 
@@ -96,7 +96,7 @@ Catnap provides a base repository implementation with the basic persistence oper
         IEnumerable<T> Find(ICriteria criteria);
     }
 
-## Criteria
+### Criteria
 
 Criteria provides a way to specify conditions for a find command.  For example:
 
@@ -218,7 +218,7 @@ The return value is of type `IEnumerable<IDictionary<string, object>>`, each ite
         .SetCommandText("select count(*) from Foo where Bar = 'bar'");
     int count = UnitOfWork.Current.Session.ExecuteScalar<int>(command);
 
-# Development Priorities
+## Development Priorities
 
  * Automated tests.  Catnap started as an experimental project that has evolved into something useful.  While it was developed with loose coupling and testability in mind, TDD/BDD was not used.  Getting the code under test will be necessary to allow for fluid change and growth.
    * Unit tests, lots of unit tests.
