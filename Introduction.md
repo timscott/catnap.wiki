@@ -11,7 +11,7 @@
    * One to many associations (collections):
      * Loading - automatically load collections, lazily or eagerly, as specified per collection
      * Cascading - automatically save/update/delete changes to collections, as specified per collection
-     * Filtering - selectively load items base on criteria specified per collection
+     * Filtering - selectively load items based on criteria specified per collection
  * Connection and transaction boundaries controlled via a thread safe Unit Of Work context
  * `Repository<T>` base class implements basic persistence operations
  * Simple ICriteria API to build complex find queries
@@ -27,6 +27,7 @@
 Startup might look something like this:
 
     SessionFactory.Initialize("Data source=MyDatabase.sqlite", new SqliteAdapter());
+
     Domain.Configure
     (
         Map.Entity<Person>()
@@ -42,6 +43,7 @@ Startup might look something like this:
             .Property(x => x.Body)
             .BelongsTo(x => x.Poster, "PosterId")
     );
+
     using (UnitOfWork.Start())
     {
         DatabaseMigrator.Execute();
@@ -70,7 +72,7 @@ Catnap also provides a base class, Entity, which implements IEntity and provides
 
 ### Get and Save
 
-Below we fetch a forum, change its title, remove a post and add a post, then save the forum.  The Posts collection will be loaded lazily.  The adds/deletes to Posts will be cascaded when the forum is saved.  At the start of the using block a connection will be opened and a transaction started.  At the end of the using block the transaction will be committed (or rolled back in the case of an error) and the connection will be closed.
+The following code fetches a forum, changes its title, removes a post and adds a post, then saves the forum.  The Posts collection is loaded lazily.  Adds/deletes to Posts are cascaded when the forum is saved.  At the start of the using block a connection is opened and a transaction started.  At the end of the using block the transaction is committed (or rolled back in the case of an error) and the connection is closed.
 
     using (UnitOfWork.Start())
     {
@@ -84,7 +86,7 @@ Below we fetch a forum, change its title, remove a post and add a post, then sav
 
 ### Generic Repository
 
-Catnap provides a base repository implementation with the basic persistence operations.  The base repository implements this interface:
+Catnap includes a base repository implementation that provides the basic persistence operations.  It implements this interface:
 
     public interface IRepository<T> where T : class, IEntity, new()
     {
@@ -173,7 +175,7 @@ The following unit test illustrates more complex criteria:
         };
     }
 
-One notable limitation of the criteria API is that it only provides for conditions on simple properties of the entity.  It does not provide for any aggregate operations on collection or tests against nested properties.
+One limitation of the criteria API is that it only provides for conditions on simple properties of the entity.  It does not provide for any aggregate operations on collection or tests against nested properties.
 
 ### DbCommandSpec
 
@@ -186,9 +188,7 @@ Where Criteria leaves off, DbCommandSpec picks up.  It allows you to do more com
                 inner join Client c on c.Id = p.ClientId
               where c.Id = @clientId")
         .AddParameter("@clientId", clientId);
-     return UnitOfWork.Current.Session.List<TimeEntry>(command);
-
-This will return a list of TimeEntry items.
+    var timeEntries = UnitOfWork.Current.Session.List<TimeEntry>(command);
 
 ### ExecuteQuery
 
@@ -202,9 +202,9 @@ ExecuteQuery.  For example:
                 inner join Client c on p.ClientId = c.Id
               where c.Name = @name")
        .AddParameter("@name", "Acme")
-    return UnitOfWork.Current.Session.ExecuteQuery(command);
+    var timeEntries = UnitOfWork.Current.Session.ExecuteQuery(command);
 
-The return value is of type `IEnumerable<IDictionary<string, object>>`, each item of which is a row.  Each item in the dictionary is a cell with Key being the cell name and Value being the cell value.
+`timeEntries` ia an `IEnumerable<IDictionary<string, object>>`, each item of which is a row.  Each item in the dictionary is a key-value pair with Key being the projection name and Value being the value.
 
 ### ExecuteNonQuery
 
