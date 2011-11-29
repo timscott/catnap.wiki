@@ -2,6 +2,8 @@
 
 ## Alternate Mapping Syntax
 
+**UPDATE: According to Rodney Foley, this bug has been fixed as of MonoTouch 5.0.2.  He has reported positive results using with MonoDevelop 2.8.2 on an iPhone 4s.  Thanks Rodney!**
+
 Because of a [[bug in MonoTouch|http://bugzilla.novell.com/show_bug.cgi?id=551623]], the mapping syntax shown in the configuration example in the [[Introduction]] does not work on iOS devices.  Fortunately, there is a workaround.  It's a little more verbose, but it works.  The following example is functionally equivalent to the example in the [[Introduction]].
 
 
