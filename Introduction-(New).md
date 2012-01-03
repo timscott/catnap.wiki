@@ -104,6 +104,10 @@ Catnap includes a base repository implementation that provides the basic persist
 
 Criteria provides a way to specify conditions for a find command.  For example:
 
+    var timeEntriesForProject = Find(new TimeEntriesCriteria().Project(projectId));
+    var unbilledTimeEntriesForProject = Find(new TimeEntriesCriteria().Project(projectId).Billed(false));
+    var oldTimeEntries = Find(new TimeEntriesCriteria().OlderThan(new DateTime(2009, 1, 1));
+
     public class TimeEntriesCriteria : Criteria<TimeEntry>
     {
         public TimeEntriesCriteria Project(int projectId)
@@ -121,10 +125,6 @@ Criteria provides a way to specify conditions for a find command.  For example:
             return Less(x => x.Date, date);
         }
     }
-
-    var timeEntriesForProject = Find(new TimeEntriesCriteria().Project(projectId));
-    var unbilledTimeEntriesForProject =  Find(new TimeEntriesCriteria().Project(projectId).Billed(false));
-    var oldTimeEntries =  Find(new TimeEntriesCriteria().OlderThan(new DateTime(2009, 1, 1));
   
 The following unit test illustrates more complex criteria:
 
