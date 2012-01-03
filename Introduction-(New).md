@@ -104,44 +104,31 @@ Catnap includes a base repository implementation that provides the basic persist
 
 Criteria provides a way to specify conditions for a find command.  For example:
 
-    public class TimeEntryRepository : Repository<TimeEntry>, ITimeEntryRepository
+    public class TimeEntriesCriteria : Criteria<TimeEntry>
     {
-        public IEnumerable<TimeEntry> Find(int projectId)
+        public TimeEntriesCriteria Project(int projectId)
         {
-            return Find(new TimeEntriesCriteria().Project(projectId));
+            return Equal(x => x.Project, projectId);
         }
 
-        public IEnumerable<TimeEntry> FindUnbilled(int projectId)
+        public TimeEntriesCriteria Billed(bool billed)
         {
-            return Find(new TimeEntriesCriteria().Project(projectId).Billed(false));
+            return Equal(x => x.Billed, billed);
         }
 
-        public IEnumerable<TimeEntry> FindBilled(int projectId)
+        public TimeEntriesCriteria OlderThan(DateTime date)
         {
-            return Find(new TimeEntriesCriteria().Project(projectId).Billed(true));
+            return Less(x => x.Date, date);
         }
+    }
 
-        private class TimeEntriesCriteria : Criteria<TimeEntry>
-        {
-            public TimeEntriesCriteria Project(int projectId)
-            {
-                return Equal(x => x.Project, projectId);
-            }
-
-            public TimeEntriesCriteria Billed(bool billed)
-            {
-                return Equal(x => x.Billed, billed);
-            }
-
-            public TimeEntriesCriteria OlderThan(DateTime date)
-            {
-                return Less(x => x.Date, date);
-            }
-        }
-
+    var timeEntriesForProject = Find(new TimeEntriesCriteria().Project(projectId));
+    var unbilledTimeEntriesForProject =  Find(new TimeEntriesCriteria().Project(projectId).Billed(false));
+    var oldTimeEntries =  Find(new TimeEntriesCriteria().OlderThan(new DateTime(2009, 1, 1));
+  
 The following unit test illustrates more complex criteria:
 
-    public class when_creating_an_complex_condition
+    public class when_creating_a_complex_condition
     {
         static ICriteria<Person> criteria;
         static IDbCommandSpec target;
