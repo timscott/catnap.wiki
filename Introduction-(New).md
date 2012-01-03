@@ -78,12 +78,17 @@ The following code fetches a forum, changes its title, removes a post and adds a
 
     using (UnitOfWork.Start())
     {
-       var person = personRepository.Get(1);
-       var forum = forumRepository.Get(1);
+       var person = repository.Get<Person>(1);
+       var forum = repository.Get<Forum>(1);
        forum.Title = "Annoying Complaints";
        forum.RemovePost(forum.Posts[0]);
-       forum.AddPost(new Post { Title = "Please help!", Body "Now!", Person = person });
-       forumRepository.Save(forum);
+       forum.AddPost(new Post 
+       { 
+           Title = "Please help!", 
+           Body "Now!", 
+           Person = person 
+       });
+       repository.Save(forum);
     }
 
 ### Generic Repository
