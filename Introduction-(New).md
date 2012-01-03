@@ -1,4 +1,4 @@
-# Introduction To Catnap
+# Introduction
 
 ## Features
 
