@@ -81,7 +81,7 @@ The following code fetches a forum, changes its title, removes a post and adds a
        var person = repository.Get<Person>(1);
        var forum = repository.Get<Forum>(1);
        forum.Title = "Annoying Complaints";
-       forum.RemovePost(forum.Posts[0]);
+       forum.RemovePost(forum.Posts.First());
        forum.AddPost(new Post 
        { 
            Title = "Please help!", 
