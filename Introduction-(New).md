@@ -6,7 +6,7 @@
    * System.Data.Sqlite
    * Mono.Data.Sqlite
  * Simple fluent mapping
-   * POCO entities (no base class, no attributes)
+   * POCO entities -- no base class, no attributes
    * Convention-based with a few overrides
    * Many to one associations (belongs to)
    * One to many associations (collections):
