@@ -64,7 +64,7 @@ Startup might look something like this:
         DatabaseMigrator.Execute();
     }
 
-Notice that you do not have to map the Id property for any entity; Catnap will map it automatically per convention. All other persisted properties must be mapped and must have both a getter and a setter.  The getters and setters _do not_ have to be public.  Notice the conventions specified at the beginning of the domain mapping. These can be omitted, and Catnap's default conventions will apply.
+Notice that you do not have to map the Id property for any entity; Catnap will map it automatically per convention. All other persisted properties must be mapped and must have both a getter and a setter.  The getters and setters _do not_ have to be public.  Notice the conventions specified at the beginning of the domain mapping. These are optional, and if omitted Catnap's will apply default conventions.
 
 ### MonoTouch
 
