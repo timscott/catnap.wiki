@@ -72,7 +72,7 @@ There are some special considerations for [[using Catnap with MonoTouch|Using-Ca
 
 ## Usage
 
-### Get and Save
+### Basic Persistence
 
 The following code fetches a forum, changes its title, removes a post and adds a post, then saves the forum.  The Posts collection is loaded lazily.  Adds/deletes to Posts are cascaded when the forum is saved.  At the start of the using block a connection is opened and a transaction started.  At the end of the using block the transaction is committed (or rolled back in the case of an error) and the connection is closed.
 
@@ -89,20 +89,6 @@ The following code fetches a forum, changes its title, removes a post and adds a
            Person = person 
        });
        uow.Session.SaveOrUpdate(forum);
-    }
-
-### Generic Repository
-
-Catnap includes a base repository implementation that provides the basic persistence operations.  It implements this interface:
-
-    public interface IRepository
-    {
-        T Get<T>(object id) where T : class, new();
-        void Save<T>(T entity) where T : class, new();
-        void Delete<T>(object id) where T : class, new();
-        IList<T> Find<T>() where T : class, new();
-        IList<T> Find<T>(Expression<Func<T, bool>> predicate) where T : class, new();
-        IList<T> Find<T>(ICriteria<T> criteria) where T : class, new();
     }
 
 ### Criteria
@@ -193,7 +179,7 @@ The following unit test illustrates more complex criteria:
         };
     }
 
-One limitation of the criteria API is that it only provides for conditions on simple properties of the entity.  It does not provide for any aggregate operations on collection or tests against nested properties.
+The criteria API is limited in that it only supports conditions on simple properties.  It does not support conditions on nested properties or aggregate operations on collections.
 
 ### DbCommandSpec
 
