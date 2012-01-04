@@ -95,9 +95,15 @@ The following code fetches a forum, changes its title, removes a post and adds a
 
 Criteria provides a way to specify conditions for a find command.  For example:
 
-    var timeEntriesForProject = session.List(new TimeEntriesCriteria().Project(projectId));
-    var unbilledTimeEntriesForProject = session.List(new TimeEntriesCriteria().Project(projectId).Billed(false));
-    var oldTimeEntries = session.List(new TimeEntriesCriteria().OlderThan(new DateTime(2009, 1, 1));
+     var unbilledTimeEntriesForProject = 
+         session.List(new TimeEntriesCriteria().Project(projectId).Billed(false));
+
+    var criteria = Criteria.For<TimeEntry>()
+        .Equal(x => x.Project, projectId)
+        .Where(x => Date < new DateTime(2009, 1, 1);
+    var oldTimeEntriesForProject = session.List(criteria);
+
+    ~~~~~~~~~~~~
 
     public class TimeEntriesCriteria : Criteria<TimeEntry>
     {
@@ -109,11 +115,6 @@ Criteria provides a way to specify conditions for a find command.  For example:
         public TimeEntriesCriteria Billed(bool billed)
         {
             return Equal(x => x.Billed, billed);
-        }
-
-        public TimeEntriesCriteria OlderThan(DateTime date)
-        {
-            return Less(x => x.Date, date);
         }
     }
   
