@@ -13,7 +13,6 @@
      * Cascading - automatically save/update/delete changes to collections, as specified per collection
      * Filtering - selectively load items based on criteria specified per collection
  * Connection and transaction boundaries controlled via a thread safe Unit Of Work context
- * `Repository<T>` base class implements basic persistence operations
  * Simple ICriteria API to build complex find queries
  * Create any kind of parameterized raw SQL query in code
  * Use Linq predicates for queries and to filter collections (very limited at present)
