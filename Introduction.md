@@ -6,7 +6,7 @@
    * System.Data.Sqlite
    * Mono.Data.Sqlite
  * Simple fluent mapping
-   * Entities
+   * POCO entities -- no base class, no interface to implement, no attributes
    * Many to one associations (belongs to)
    * One to many associations (collections):
      * Loading - automatically load collections, lazily or eagerly, as specified per collection
@@ -55,19 +55,6 @@ Notice that you do not have to map the Id property.  All other persisted propert
 
 There are some special considerations for [[using Catnap with MonoTouch|Using-Catnap-With-MonoTouch]].
 
-## IEntity Interface
-
-Mapped entities must implement the IEntity interface.  All entities use an integer primary key which is assumed to be auto-incremented by the database.
-
-    public interface IEntity
-    {
-        int Id { get; }
-        bool IsTransient { get; }
-        void SetId(int id);
-    }
-
-Catnap also provides a base class, Entity, which implements IEntity and provides equality comparison.  This is for convenience and is not required.
-
 ## Usage
 
 ### Get and Save
@@ -88,7 +75,7 @@ The following code fetches a forum, changes its title, removes a post and adds a
 
 Catnap includes a base repository implementation that provides the basic persistence operations.  It implements this interface:
 
-    public interface IRepository<T> where T : class, IEntity, new()
+    public interface IRepository<T> where T : class, new()
     {
         T Get(int id);
         void Save(T entity);
