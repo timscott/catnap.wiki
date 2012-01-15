@@ -108,7 +108,7 @@ Criteria provides a way to specify conditions for a query.  Derive from Criteria
         }
     }
 
-    ~~~~~~~~~~~~ 
+Usage:
 
     var criteria = new TimeEntriesCriteria()
         .Project(projectId)
