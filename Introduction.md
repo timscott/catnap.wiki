@@ -20,7 +20,7 @@
  * Database migration utility
    * Automatically deploy database changes based on migrations that you write (forward only)
    * Very useful for embedded database scenarios
- * Very lightweight (currently about 55k)
+ * Very lightweight (currently about 70k)
 
 ## Configuration
 
