@@ -93,7 +93,7 @@ The following code fetches a forum, changes its title, removes a post and adds a
 
 ### Criteria
 
-Criteria provides a way to specify conditions for a find command.  Derive from Criteria class:
+Criteria provides a way to specify conditions for a query.  Derive from Criteria class:
 
     public class TimeEntriesCriteria : Criteria<TimeEntry>
     {
