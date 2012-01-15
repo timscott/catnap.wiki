@@ -1,4 +1,4 @@
-# Introduction To Catnap (Experimental Branch)
+# Introduction To Catnap
 
 ## Features
 
