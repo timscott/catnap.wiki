@@ -14,6 +14,7 @@
      * Cascading - automatically save/update/delete changes to collections, as specified per collection
      * Filtering - selectively load items based on criteria specified per collection
  * Simple ICriteria API to build complex find queries
+ * Basic session cache.
  * Create any kind of parameterized raw SQL query in code
  * Use Linq predicates for queries and to filter collections (very limited at present)
  * Use a simple built in UnitOfWork to control connection and transaction boundaries.
@@ -232,6 +233,6 @@ ExecuteQuery. For example:
  * Automated tests.  Catnap started as an experimental project that has evolved into something useful.  While it was developed with loose coupling and testability in mind, TDD/BDD was not used.  Getting the code under test will be necessary to allow for fluid change and growth.
    * Unit tests, lots of unit tests.
    * More integration tests.
- * Session cache. Currently there is no caching of fetched entities.  This creates a performance problem for cascading.  To cascade we must retrieve the entire persisted collection in order to synchronize changes.  Therefore, cascading is currently only appropriate for collections of a small size.
+ * Session cache handle cascading.  To cascade we must retrieve the entire persisted collection in order to synchronize changes.  Therefore, cascading is currently only appropriate for collections of a small size.
  * Lazy loading of BelongsTo (many-to-one) properties.
  * Create adapters for other ADO.NET providers.  This might require some work to the core code to support differences in SQL dialect. 
