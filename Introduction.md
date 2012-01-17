@@ -13,8 +13,8 @@
      * Loading - automatically load collections, lazily or eagerly, as specified per collection
      * Cascading - automatically save/update/delete changes to collections, as specified per collection
      * Filtering - selectively load items based on criteria specified per collection
- * Simple ICriteria API to build complex find queries
- * Basic session cache.
+ * ICriteria API for building complex query predicates
+ * Basic session cache
  * Create any kind of parameterized raw SQL query in code
  * Use Linq predicates for queries and to filter collections (very limited at present)
  * Use a simple built in UnitOfWork to control connection and transaction boundaries.
