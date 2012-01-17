@@ -17,7 +17,7 @@
  * Basic session cache
  * Create any kind of parameterized raw SQL query in code
  * Use Linq predicates for queries and to filter collections (very limited at present)
- * Basic UnitOfWork to control connection and transaction boundaries
+ * Basic UnitOfWork is built in
  * Database migration utility
    * Automatically deploy database changes based on migrations that you write (forward only)
    * Very useful for embedded database scenarios
