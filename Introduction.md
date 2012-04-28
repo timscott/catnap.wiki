@@ -77,7 +77,7 @@ There are some special considerations for [[using Catnap with MonoTouch|Using-Ca
 
 The following code fetches a forum, changes its title, removes a post and adds a post, then saves the forum.  The Posts collection is loaded lazily.  Adds/deletes to Posts are cascaded when the forum is saved.  At the start of the using block a connection is opened and a transaction started.  At the end of the using block the transaction is committed (or rolled back in the case of an error) and the connection is closed.
 
-    using (var session = UnitOfWork.Start())
+    using (var uow = UnitOfWork.Start())
     {
        var person = uow.Session.Get<Person>(1);
        var forum = uow.Session.Get<Forum>(1);
