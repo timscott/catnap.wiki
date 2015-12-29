@@ -28,43 +28,43 @@
 Startup might look something like this:
 
 ```C#
-    var sessionFactory = Fluently.Configure
-        .ConnectionString("Data source=MyDatabase.sqlite")
-        .DatabaseAdapter(DbAdapter.Sqlite)
-        .Domain(d =>
-        {
-            d.IdConvention(x => x.EntityType.Name + "Id")
-                .Access(Access.Property)
-                .Generator(Generator.GuidComb);
-            d.ListParentIdColumnNameConvention(x => x.ParentType.Name + "_id");
-            d.BelongsToColumnNameConvention(x => x.PropertyName + "_id");
-
-            d.Entity<Person>(e => {
-                e.Property(x => x.FirstName);
-                e.Property(x => x.LastName);
-                e.Property(x => x.Active);
-                e.Property(x => x.MemberSince);
-            });
-            d.Entity<Forum>(e => {
-                e.List(x => x.Posts).ParentIdColumn("PostedTo_id");
-                e.Property(x => x.Name);
-                e.Property(x => x.TimeOfDayLastUpdated);
-            });
-            d.Entity<Post>(e => {
-                e.Property(x => x.Title);
-                e.Property(x => x.Body);
-                e.Property(x => x.DatePosted);
-                e.BelongsTo(x => x.Poster).Column("Poster_id");
-            });
-        })
-        .Build();
-
-    UnitOfWork.Initialize(sessionFactory);
-
-    using (UnitOfWork.Start())
+var sessionFactory = Fluently.Configure
+    .ConnectionString("Data source=MyDatabase.sqlite")
+    .DatabaseAdapter(DbAdapter.Sqlite)
+    .Domain(d =>
     {
-        DatabaseMigrator.Execute();
-    }
+        d.IdConvention(x => x.EntityType.Name + "Id")
+            .Access(Access.Property)
+            .Generator(Generator.GuidComb);
+        d.ListParentIdColumnNameConvention(x => x.ParentType.Name + "_id");
+        d.BelongsToColumnNameConvention(x => x.PropertyName + "_id");
+
+        d.Entity<Person>(e => {
+            e.Property(x => x.FirstName);
+            e.Property(x => x.LastName);
+            e.Property(x => x.Active);
+            e.Property(x => x.MemberSince);
+        });
+        d.Entity<Forum>(e => {
+            e.List(x => x.Posts).ParentIdColumn("PostedTo_id");
+            e.Property(x => x.Name);
+            e.Property(x => x.TimeOfDayLastUpdated);
+        });
+        d.Entity<Post>(e => {
+            e.Property(x => x.Title);
+            e.Property(x => x.Body);
+            e.Property(x => x.DatePosted);
+            e.BelongsTo(x => x.Poster).Column("Poster_id");
+        });
+    })
+    .Build();
+
+UnitOfWork.Initialize(sessionFactory);
+
+using (UnitOfWork.Start())
+{
+    DatabaseMigrator.Execute();
+}
 ```
 
 Notice that you do not have to map the Id property for any entity; Catnap will map it automatically per convention. All other persisted properties must be mapped and must have both a getter and a setter.  The getters and setters _do not_ have to be public.  Notice the conventions specified at the beginning of the domain mapping. These are optional, and if omitted Catnap's will apply default conventions.
